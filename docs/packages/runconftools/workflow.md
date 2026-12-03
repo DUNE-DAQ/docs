@@ -11,7 +11,7 @@ cd MyArea/
 source env.sh 
 dbt-workarea-env 
 dbt-build
-git clone ssh://git@gitlab.cern.ch:7999/dune-daq/online/runconftools.git 
+git clone https://github.com/DUNE-DAQ/runconftools.git
 cd runconftools
 pip install .
 cd ..
@@ -46,20 +46,24 @@ But the test depends on the type of changes.
 If you just added a generator but the OKS objects in the base are unchanged, then there is no need to test all the generators.
 Assuming the new generator is tested by the developers, we can just merge.
 If there are changes in the OKS objects, we need to test that the generators are still functioning correctly.
-So before merging, I would test the generator doing the following:
+As the OKS objects can be shared by several apparati, the generators of all of them should be tested.
+So before merging, I would test the generators doing the following:
 ```bash
 cd ..   ##to go back to the previous level
-mkdir TempTest ## to run the generator on a test area so local changes are not lost
-cpm-update -b mroda/my_dev -r mroda-test --no-push TempTest 
+## run the generators on a test area so local changes are not lost, by default nothing is pushed
+cpm-update -a all -b mroda/my_dev -r mroda-test TempTest
 ```
 Here you will see if the generators keep working correctly. 
-You can even inspect all the generated branches. 
+You can even inspect all the generated branches, in the local repository of each apparatus (`TempTest/np02`, ...). 
+If only some apparati are affected by the change, they can be listed instead of `all`, like `-a np02,np02_emu`.
 
 If you need to push the branches on operation so that they can be tested by a shifter, you can do that too. 
 In this case simply push with:
 ```bash
-cpm-update -b mroda/my_dev -r mroda-test --push-only TempTest
+cpm-update -a all -b mroda/my_dev -r mroda-test --push-only TempTest
 ```
+using the same apparati as for the generation. 
+Nothing is pushed if any of the generated branches failed, so in that case fix the base and regenerate first.
 If the local area has served its purpose, just remove it:
 ```bash
 rm -rf TempTest
@@ -74,13 +78,21 @@ Once the merge is done we just need to recreate the operation branches for the p
 Most likely this is an operation done by run coordinators. 
 
 ```bash
-mkdir Temp
-cpm-update -b fddaq-v5.2.2 -r fddaq-v5.2.2 Temp 
+## preview first: what would be pushed and which obsolete configurations would be removed
+cpm-update -a all -b fddaq-v5.2.2 -r fddaq-v5.2.2 --dry-run Temp
+cpm-update -a all -b fddaq-v5.2.2 -r fddaq-v5.2.2 -p Temp
 ## please note that the specification of base and release at this point might be the defaults 
 ## And it might not be necessary to specify them.
 rm -rf Temp 
 ```
-If test branches were created on the operation remote repository, those should be deleted.
+With `-p`, nothing is pushed unless the generation succeeded for all the apparati. 
+
+If test branches were created on the operation remote repositories, those should be deleted:
+```bash
+cpm-purge -a all -r mroda-test --dry-run Temp   # list what would be removed
+cpm-purge -a all -r mroda-test Temp
+rm -rf Temp
+```
 
 
 
@@ -90,9 +102,9 @@ If test branches were created on the operation remote repository, those should b
 _Last git commit to the markdown source of this page:_
 
 
-_Author: MRiganSUSX_
+_Author: Michal Rigan_
 
-_Date: Tue Apr 8 12:49:40 2025 +0200_
+_Date: Thu Nov 19 19:28:03 2026 +0100_
 
 _If you see a problem with the documentation on this page, please file an Issue at [https://github.com/DUNE-DAQ/runconftools/issues](https://github.com/DUNE-DAQ/runconftools/issues)_
 </font>
