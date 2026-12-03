@@ -157,6 +157,8 @@ nav:
              - packages/daqpytools/reference/troubleshooting.md
              - packages/daqpytools/severitylevels.md
              - packages/daqpytools/tutorial.md
+          - daqpyutils:
+             - About daqpyutils: packages/daqpyutils/README.md
           - daqsystemtest:
              - About daqsystemtest: packages/daqsystemtest/README.md
              - packages/daqsystemtest/bundle_script_overview.md

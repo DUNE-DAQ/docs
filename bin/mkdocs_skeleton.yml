@@ -130,6 +130,7 @@ nav:
           - daq-cmake:
           - daq-release:
           - daqpytools:
+          - daqpyutils:
           - daqsystemtest:
           - integrationtest:
           - styleguide:
