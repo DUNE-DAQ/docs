@@ -118,6 +118,8 @@ for package in $package_list ; do
 	git checkout v8.14.3_for_docs
     elif [[ "$package" =~ "daq-cmake" ]]; then
 	git checkout v3.3.2
+    elif [[ "$package" =~ "daqpyutils" ]]; then
+	git checkout johnfreeman/fix_daqpyutils_formatting
     fi
     echo $tmpdir/$package
 
