@@ -64,6 +64,7 @@ There is more developer information in the [drunc wiki](https://github.com/DUNE-
 # Release notes
 ... are [here](https://dune-daq-sw.readthedocs.io/en/latest/packages/drunc/Release-notes)
 
+<!--nav-->
 
 -----
 
@@ -73,7 +74,7 @@ _Last git commit to the markdown source of this page:_
 
 _Author: Emir Muhammad_
 
-_Date: Thu Nov 12 15:36:34 2026 +0000_
+_Date: Wed Dec 16 18:06:23 2026 +0100_
 
 _If you see a problem with the documentation on this page, please file an Issue at [https://github.com/DUNE-DAQ/drunc/issues](https://github.com/DUNE-DAQ/drunc/issues)_
 </font>
