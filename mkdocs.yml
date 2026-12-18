@@ -137,6 +137,7 @@ nav:
              - packages/daq-release/Build-packages-with-spack-in-a-work-area.md
              - packages/daq-release/change_tracking_process.md
              - packages/daq-release/ci_github_action.md
+             - packages/daq-release/configuring_self_hosted_github_runners.md
              - packages/daq-release/create_release_spack.md
              - packages/daq-release/creating_a_new_environment.md
              - packages/daq-release/development_workflow_gitflow.md
